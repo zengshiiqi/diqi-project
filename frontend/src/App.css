@@ -1,1 +1,93 @@
-/* Stub — styles to be added in a later task */
+/* === Reset & Base === */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Microsoft YaHei", "PingFang SC", -apple-system, sans-serif; background: #f1f5f9; color: #1e293b; min-height: 100vh; }
+
+/* === App Layout === */
+.app { min-height: 100vh; display: flex; flex-direction: column; }
+.app-header { background: linear-gradient(135deg, #1e3a5f 0%, #0f766e 100%); color: #fff; padding: 20px 32px; display: flex; align-items: baseline; gap: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+.app-header h1 { font-size: 1.5rem; font-weight: 700; }
+.app-subtitle { font-size: 0.85rem; opacity: 0.7; letter-spacing: 1px; }
+.app-main { flex: 1; padding: 32px; max-width: 1400px; margin: 0 auto; width: 100%; }
+
+/* === Upload View === */
+.upload-view { display: flex; flex-direction: column; align-items: center; gap: 24px; padding-top: 40px; }
+.upload-zone-container { width: 100%; max-width: 600px; }
+.upload-zone { border: 2px dashed #94a3b8; border-radius: 16px; padding: 48px 24px; text-align: center; cursor: pointer; transition: all 0.2s; background: #fff; min-height: 280px; display: flex; align-items: center; justify-content: center; }
+.upload-zone:hover, .upload-zone.drag-over { border-color: #0f766e; background: #f0fdfa; transform: translateY(-2px); box-shadow: 0 4px 16px rgba(15,118,110,0.15); }
+.upload-zone.disabled { pointer-events: none; opacity: 0.5; }
+.upload-placeholder { color: #64748b; }
+.upload-icon { font-size: 3rem; margin-bottom: 12px; }
+.upload-text { font-size: 1.1rem; margin-bottom: 8px; }
+.upload-hint { font-size: 0.85rem; color: #94a3b8; }
+.upload-preview { max-width: 100%; max-height: 260px; border-radius: 8px; object-fit: contain; }
+.upload-filename { font-size: 0.9rem; color: #475569; margin-top: 8px; }
+.upload-error { color: #ef4444; font-size: 0.9rem; margin-top: 8px; }
+
+/* === Buttons === */
+.btn-detect { padding: 14px 48px; font-size: 1.1rem; font-weight: 600; border: none; border-radius: 12px; background: linear-gradient(135deg, #0f766e 0%, #1e3a5f 100%); color: #fff; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 8px; }
+.btn-detect:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(15,118,110,0.3); }
+.btn-detect:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-back { padding: 8px 20px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: #475569; cursor: pointer; font-size: 0.9rem; transition: all 0.2s; }
+.btn-back:hover { background: #f1f5f9; }
+.spinner { width: 20px; height: 20px; border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* === Result View === */
+.result-toolbar { display: flex; align-items: center; gap: 24px; margin-bottom: 20px; flex-wrap: wrap; }
+.result-summary { font-size: 0.95rem; color: #475569; }
+.result-hint { font-size: 0.8rem; color: #94a3b8; }
+.result-content { display: flex; gap: 24px; min-height: 600px; }
+.result-left { flex: 1; min-width: 0; }
+.result-right { width: 380px; flex-shrink: 0; display: flex; flex-direction: column; gap: 16px; }
+
+/* === Canvas === */
+.canvas-container { background: #fff; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); overflow: auto; display: flex; align-items: center; justify-content: center; min-height: 400px; max-height: 75vh; position: relative; }
+.detection-canvas { display: block; }
+
+/* === Detection List === */
+.detection-list { background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+.detection-list-title { font-size: 1rem; margin-bottom: 12px; color: #334155; }
+.detection-empty { color: #94a3b8; font-size: 0.9rem; text-align: center; padding: 12px; }
+.detection-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-left: 4px solid #e2e8f0; border-radius: 6px; cursor: pointer; transition: all 0.15s; margin-bottom: 6px; }
+.detection-item:hover, .detection-item.hovered { background: #f8fafc; transform: translateX(2px); }
+.detection-item.selected { background: #f0fdfa; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+.detection-color-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.detection-info { flex: 1; min-width: 0; }
+.detection-name { display: block; font-weight: 600; font-size: 0.95rem; }
+.detection-sci { display: block; font-size: 0.75rem; color: #94a3b8; font-style: italic; }
+.detection-confidence { font-weight: 700; font-size: 1.05rem; }
+
+/* === Organism Card === */
+.organism-card { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-top: 4px solid #e2e8f0; max-height: 500px; overflow-y: auto; }
+.organism-card.empty { color: #94a3b8; text-align: center; padding: 40px 20px; }
+.organism-card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.organism-name-cn { font-size: 1.2rem; font-weight: 700; }
+.organism-name-sci { font-size: 0.85rem; color: #64748b; font-style: italic; }
+.organism-section { margin-bottom: 16px; }
+.organism-section h4 { font-size: 0.9rem; color: #475569; margin-bottom: 8px; }
+.organism-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { background: #f1f5f9; padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; color: #475569; }
+.organism-dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; }
+.organism-dl dt { font-size: 0.8rem; color: #94a3b8; font-weight: 500; }
+.organism-dl dd { font-size: 0.9rem; color: #334155; }
+.organism-reference { font-size: 0.85rem; color: #64748b; font-style: italic; }
+
+/* === Skeleton === */
+.skeleton { padding: 24px; }
+.skeleton-line { height: 16px; background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: 4px; margin-bottom: 12px; }
+.skeleton-line.w-3\/4 { width: 75%; }
+.skeleton-line.w-1\/2 { width: 50%; }
+.skeleton-line.w-full { width: 100%; }
+.skeleton-line.w-2\/3 { width: 66%; }
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+/* === Error Banner === */
+.error-banner { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; border-radius: 8px; padding: 12px 20px; font-size: 0.9rem; }
+
+/* === Responsive === */
+@media (max-width: 900px) {
+  .result-content { flex-direction: column; }
+  .result-right { width: 100%; }
+  .app-main { padding: 16px; }
+  .app-header { padding: 16px; flex-wrap: wrap; }
+}
