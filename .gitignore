@@ -4,3 +4,6 @@ __pycache__/
 node_modules/
 dist/
 .env
+best.pt
+app/backend/uploads/
+app/backend/__pycache__/
