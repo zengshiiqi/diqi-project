@@ -1,0 +1,62 @@
+{
+  "model": "bioclip",
+  "embed_dim": 512,
+  "ntotal": 72,
+  "id_to_label": {
+    "0": {
+      "organism_id": "二叉摇蚊属",
+      "name_cn": "二叉摇蚊属",
+      "name_scientific": ""
+    },
+    "1": {
+      "organism_id": "倒毛摇蚊属",
+      "name_cn": "倒毛摇蚊属",
+      "name_scientific": ""
+    },
+    "2": {
+      "organism_id": "凹刻摇蚊属",
+      "name_cn": "凹刻摇蚊属",
+      "name_scientific": ""
+    },
+    "3": {
+      "organism_id": "哈摇蚊属",
+      "name_cn": "哈摇蚊属",
+      "name_scientific": ""
+    },
+    "4": {
+      "organism_id": "多足摇蚊属",
+      "name_cn": "多足摇蚊属",
+      "name_scientific": ""
+    },
+    "5": {
+      "organism_id": "大蚊科大蚊属",
+      "name_cn": "大蚊科大蚊属",
+      "name_scientific": ""
+    },
+    "6": {
+      "organism_id": "斑摇蚊属",
+      "name_cn": "斑摇蚊属",
+      "name_scientific": ""
+    },
+    "7": {
+      "organism_id": "滨蝇科",
+      "name_cn": "滨蝇科",
+      "name_scientific": ""
+    },
+    "8": {
+      "organism_id": "环足摇蚊属",
+      "name_cn": "环足摇蚊属",
+      "name_scientific": ""
+    },
+    "9": {
+      "organism_id": "蛾蠓科",
+      "name_cn": "蛾蠓科",
+      "name_scientific": ""
+    },
+    "10": {
+      "organism_id": "雕翅摇蚊属",
+      "name_cn": "雕翅摇蚊属",
+      "name_scientific": ""
+    }
+  }
+}
