@@ -5,3 +5,4 @@ node_modules/
 dist/
 .env
 app/backend/__pycache__/
+app/backend/.idea/
